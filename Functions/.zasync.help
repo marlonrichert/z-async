@@ -7,36 +7,11 @@
 # Arguments:
 #   command    Name of the command to show help for.
 
-# Reads the comment block right under the `#function` line of a command's
-# function file and returns it as an array of lines, minus the leading `#`
-# markers.
-_zasync_help_lines() {
-  local cmd=$1
-  local file=${2:-$_zasync_funcdir/.zasync.$cmd}
-  local -a lines
-  lines=( "${(@f)$(<$file)}" )
-
-  local line started=
-  local -a block
-  for line in "${lines[@]}"; do
-    if [[ -z $started ]]; then
-      [[ $line == '#function' ]] && started=1
-      continue
-    fi
-    [[ $line == '#'* ]] || break
-    line=${line#\#}
-    block+=( "${line# }" )
-  done
-  # Drop the blank line right after `#function`.
-  (( $#block )) && [[ -z ${block[1]} ]] && shift block
-  print -rn -- "${(pj:\n:)block}"
-}
-
 local cmd=${1-}
 
 if [[ -n $cmd ]]; then
   if (( ${_zasync_commands[(Ie)$cmd]} )); then
-    print -r -- "$( _zasync_help_lines "$cmd" )"
+    print -r -- "$( .zasync._help-lines "$cmd" )"
     return 0
   fi
 
@@ -45,13 +20,13 @@ if [[ -n $cmd ]]; then
   return 2
 fi
 
-local -a lines=( "${(@f)$( _zasync_help_lines "" $_zasync_funcdir:h/zasync )}" )
+local -a lines=( "${(@f)$( .zasync._help-lines "" $_zasync_funcdir:h/zasync )}" )
 print -rl -- "${(@)lines[1,3]}"
 print -r -- ''
 print -r -- 'Commands:'
 
 local c
 for c in $_zasync_commands; do
-  local -a lines=( "${(@f)$( _zasync_help_lines "$c" )}" )
+  local -a lines=( "${(@f)$( .zasync._help-lines "$c" )}" )
   printf '  %-30s %s\n' "${${lines[1]}#Usage: zasync }" "${lines[3]}"
 done
