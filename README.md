@@ -1,15 +1,22 @@
 # zasync
 
-A minimal, correct async framework for [Zsh Line Editor (ZLE)](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html).
+A minimal, correct async framework for [Zsh Line Editor
+(ZLE)](https://zsh.sourceforge.io/Doc/Release/Zsh-Line-Editor.html).
 
-`zasync` is an autoloadable function that lets you run a shell command in the background and get notified via a ZLE widget when the output is ready — no subshells, no polling, no stale results.
+`zasync` is an autoloadable function that lets you run a shell command in the
+background and get notified via a ZLE widget when the output is ready — no
+subshells, no polling, no stale results.
 
 ## Features
 
-- **Slot-based cancellation** — starting a new job for a slot automatically cancels any previous in-flight job for that slot.
-- **Stale-result protection** — results are discarded if the directory changed between launch and delivery.
-- **Sequence-number ordering** — only the most recently started job per slot can deliver results; earlier jobs that finish late are silently dropped.
-- **Yank/kill-safe** — the ZLE flag passed at delivery time is compatible with active yank and kill widget sequences.
+- **Slot-based cancellation** — starting a new job for a slot automatically
+  cancels any previous in-flight job for that slot.
+- **Stale-result protection** — results are discarded if the directory changed
+  between launch and delivery.
+- **Sequence-number ordering** — only the most recently started job per slot can
+  deliver results; earlier jobs that finish late are silently dropped.
+- **Yank/kill-safe** — the ZLE flag passed at delivery time is compatible with
+  active yank and kill widget sequences.
 
 
 ## Requirements
@@ -36,6 +43,10 @@ overwriting one another.
 
 
 ## Usage
+
+Always load `zasync` via `autoload`, not by `source`-ing the file directly —
+`zasync` refuses to run and warns if sourced. Autoloading keys a function by
+name, so at most one `zasync` implementation can ever be loaded at a time.
 
 ### Commands
 
@@ -91,7 +102,9 @@ value.
 
 ### Global variables
 
-`zasync` stores state in associative arrays prefixed with `_zasync_`. These are internal and subject to change; do not rely on them directly — use `zasync reply` instead.
+`zasync` stores state in associative arrays prefixed with `_zasync_`. These are
+internal and subject to change; do not rely on them directly — use `zasync
+reply` instead.
 
 
 ## Author & License
