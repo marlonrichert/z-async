@@ -26,20 +26,12 @@ subshells, no polling, no stale results.
 
 ## Installation
 
-`zasync` is an autoloadable function. Add its directory to `fpath` and
-autoload it:
+Besides cloning the repo, `zasync` does not require any actual installation.
+Just make sure its autoloaded at least once before using it:
 
 ```zsh
-fpath+=(/path/to/zasync)
-autoload -Uz zasync
+autoload -Uz /absolute/path/to/zasync  # No need to add to $fpath this way.
 ```
-
-Always install `zasync` via `fpath`/`autoload`, not by `source`-ing the file
-directly — `zasync` refuses to run and warns if sourced. Autoload keys a
-function by name, so at most one `zasync` implementation can ever be loaded at
-a time — sourcing multiple copies (e.g. bundled by different plugins) instead
-lets each redefine `zasync` and its internal `_zasync_*` state, silently
-overwriting one another.
 
 
 ## Usage
@@ -84,8 +76,7 @@ _my_callback() {
 }
 zle -N _my_callback
 
-# zasync is autoloadable — make it available, then kick off the first job
-autoload -Uz zasync
+autoload -Uz zasync  # This assumes zasync's dir is in your $fpath.
 zasync start git-branch _my_worker _my_callback
 
 # Re-trigger on every prompt
@@ -95,9 +86,8 @@ precmd() {
 ```
 
 Since `start` cancels any previous job for the slot, and `cancel` clears its
-reply, a widget that renders `zasync reply` on every prompt will flicker to
-empty each cycle until the new result lands, rather than holding the previous
-value.
+reply, a widget that renders `zasync reply` on every prompt will empty each
+cycle until the new result lands, rather than holding the previous value.
 
 
 ### Global variables
