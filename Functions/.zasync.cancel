@@ -27,8 +27,8 @@ zle -F "$fd" 2>/dev/null
 # reserved descriptors we did not allocate.
 (( fd >= 10 )) && exec {fd}<&-
 
-# pid 0 means the diff in .zasync.start found no new child; -0 would signal
-# our own process group, so guard against it explicitly.
+# pid is empty or 0 when .zasync.start recorded no pid; -0 would signal our
+# own process group, so guard against it explicitly.
 #
 # Kill the process group (-"$pid"), not just close the fd: closing alone
 # would orphan the worker, which kept running its full expensive work
