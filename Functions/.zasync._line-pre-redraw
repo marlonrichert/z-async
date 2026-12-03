@@ -1,0 +1,17 @@
+#function
+#
+# line-pre-redraw hook: runs after every keyboard command and before any fd
+# callback, so it's the only reliable signal for whether the last keyboard
+# command was a kill. Sets $_zasync_kill accordingly.
+
+local state=$CUTBUFFER${(pj:\0:)killring}
+
+if (( _zasync_kill_state_set )); then
+  [[ $state != $_zasync_kill_state ]]
+  _zasync_kill=$(( ! $? ))
+else
+  _zasync_kill=0
+  _zasync_kill_state_set=1
+fi
+
+_zasync_kill_state=$state

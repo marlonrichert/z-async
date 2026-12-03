@@ -34,4 +34,4 @@ _zasync_fd_pwd[$fd]=$PWD
 _zasync_fd_cb[$fd]=$callback
 _zasync_fd_pid[$fd]=$sysparams[procsubstpid]
 
-zle -Fw "$fd" .zasync.fd-callback
+zle -Fw "$fd" .zasync._fd-callback
