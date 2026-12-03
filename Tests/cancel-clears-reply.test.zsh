@@ -1,3 +1,4 @@
+#!/bin/zsh
 _zasync_fd[s]=15
 _zasync_reply[s]=old-result
 

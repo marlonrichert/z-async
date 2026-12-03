@@ -1,3 +1,4 @@
+#!/bin/zsh
 # fds below 10 are never closed (they are stdin/stdout/stderr and other
 # reserved descriptors), but bookkeeping must still happen. Fake that state
 # directly: `.zasync.start` cannot run headlessly (it needs ZLE for `zle -Fw`).
