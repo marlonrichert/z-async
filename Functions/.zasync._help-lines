@@ -1,0 +1,27 @@
+#function
+#
+# Prints the comment block right under the `#function` line of a function
+# file, minus the leading `#` markers, joined by newlines. The file defaults
+# to the function file of <cmd>.
+#
+# Usage: .zasync._help-lines <cmd> [<file>]
+
+local cmd=$1
+local file=${2:-$_zasync_funcdir/.zasync.$cmd}
+local -a lines
+lines=( "${(@f)$(<$file)}" )
+
+local line started=
+local -a block
+for line in "${lines[@]}"; do
+  if [[ -z $started ]]; then
+    [[ $line == '#function' ]] && started=1
+    continue
+  fi
+  [[ $line == '#'* ]] || break
+  line=${line#\#}
+  block+=( "${line# }" )
+done
+# Drop the blank line right after `#function`.
+(( $#block )) && [[ -z ${block[1]} ]] && shift block
+print -rn -- "${(pj:\n:)block}"
