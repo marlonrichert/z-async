@@ -1,3 +1,4 @@
+#!/bin/zsh
 typeset out= err= rc=
 out=$( zasync help help 2>/dev/null )
 rc=$?

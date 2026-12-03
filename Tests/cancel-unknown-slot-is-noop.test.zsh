@@ -1,3 +1,4 @@
+#!/bin/zsh
 # Cancelling an unknown slot must be a silent no-op: `.zasync.start` calls it
 # unconditionally before every launch.
 .zasync.cancel nonexistent

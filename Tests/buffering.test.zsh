@@ -1,3 +1,4 @@
+#!/bin/zsh
 # `.zasync.fd-callback` itself needs a live ZLE fd watcher to invoke (it calls
 # `zle -F`/`builtin zle -f`), so it cannot run headlessly. What is testable
 # without ZLE is the buffering contract it relies on: `sysread` returning
