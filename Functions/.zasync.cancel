@@ -29,4 +29,8 @@ zle -F "$fd" 2>/dev/null
 
 # pid 0 means the diff in .zasync.start found no new child; -0 would signal
 # our own process group, so guard against it explicitly.
+#
+# Kill the process group (-"$pid"), not just close the fd: closing alone
+# would orphan the worker, which kept running its full expensive work
+# unsupervised. Under fast typing that let orphans pile up.
 (( pid > 0 )) && kill -- -"$pid" 2>/dev/null
