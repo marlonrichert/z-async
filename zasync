@@ -21,6 +21,9 @@ typeset -gA _zasync_fd_pid=()   # fd   → pid of the process-substitution drive
 typeset -gA _zasync_fd_buf=()   # fd   → bytes read so far, until EOF
 typeset -gA _zasync_reply=()    # slot → most-recent raw output
 typeset -gi _zasync_n=0         # monotonic counter
+typeset -gi _zasync_kill=0      # whether the last keyboard command was a kill
+typeset -g _zasync_kill_state=  # $CUTBUFFER+$killring as of the last check
+typeset -gi _zasync_kill_state_set=0  # whether _zasync_kill_state has a value yet
 
 typeset -ga _zasync_commands=(start cancel reply help)
 
@@ -32,8 +35,10 @@ setopt local_options extended_glob
 typeset -g _zasync_funcdir=${${(%):-%x}:A:h}/Functions
 local -a funcfiles=( $_zasync_funcdir/.zasync.*~*.zwc )
 autoload -Uz $funcfiles[@]
-
-zle -N .zasync.fd-callback
+zle -N .zasync._fd-callback
+zle -N .zasync._line-pre-redraw
+autoload -Uz add-zle-hook-widget
+add-zle-hook-widget line-pre-redraw .zasync._line-pre-redraw
 
 zasync() {
   (( $# > 0 )) || {
