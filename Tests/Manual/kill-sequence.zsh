@@ -41,11 +41,16 @@ Steps:
   2. Press ^W (backward-kill-word)
   3. Type: 34
   4. Press ^W (backward-kill-word)
-  5. Wait about half a second for the callback to fire.
-  6. Press ^Y (yank).
+  5. Type: ab
+  6. Press Left.
+  7. Wait about half a second for the callback to fire.
+  8. Press ^Y (yank).
+  9. Wait about half a second.
+ 10. Press Alt-y (yank-pop).
 
-Expected: the line reads "34". Press Alt-. or yank-pop to cycle back to "12".
+Expected: after step 8, the line reads "a34b". After step 10, it reads
+"a12b", with the cursor before "b".
 
-Before the fix: the line reads "3412", with nothing to yank-pop to.
+Before the fix: the line reads "a3412b", with nothing to yank-pop to.
 
 EOF
