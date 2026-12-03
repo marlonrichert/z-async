@@ -15,7 +15,7 @@ setopt no_unset warn_create_global
 typeset -g REPO=${0:A:h:h}
 typeset -g TESTS_DIR=${0:A:h}
 
-fpath=($REPO $fpath)
+fpath=( $REPO $fpath )
 autoload -Uz zasync
 zasync help >/dev/null
 
@@ -55,6 +55,9 @@ reset_state() {
   _zasync_fd_pwd=() _zasync_fd_cb=() _zasync_fd_pid=() _zasync_fd_buf=()
   _zasync_reply=()
   _zasync_n=0
+  _zasync_kill=0
+  _zasync_kill_state=
+  _zasync_kill_state_set=0
 }
 
 run_test_file() {

@@ -1,4 +1,19 @@
+#function
+#
+# zle -F callback invoked when fd becomes readable; reads a chunk, buffers it
+# until EOF/error, then delivers the reply and tears down the fd.
+
 local fd=$1
+
+# Preserve the flags of the last keyboard command across this callback,
+# since zlecallhook() otherwise leaves zle's lastcmd as this widget's flags.
+if (( ${YANK_ACTIVE:-0} )); then
+  local before=
+  (( YANK_START <= CURSOR && YANK_END <= CURSOR )) && before=before
+  builtin zle -f yank$before
+elif (( _zasync_kill )); then
+  builtin zle -f kill
+fi
 
 local slot=${_zasync_fd_slot[$fd]-}
 local req_seq=${_zasync_fd_seq[$fd]-0}
@@ -22,15 +37,6 @@ zle -F "$fd"
 
 local data=
 {
-  # Avoid interrupting yank/kill widget sequences.
-  if (( ${YANK_ACTIVE:-0} )); then
-    local before=
-    (( YANK_START <= CURSOR && YANK_END <= CURSOR )) && before=before
-    builtin zle -f yank$before
-  else
-    builtin zle -f kill
-  fi
-
   data=${_zasync_fd_buf[$fd]-}
 } always {
   exec {fd}<&-
