@@ -1,21 +1,14 @@
-case ${1-} in
-  :help-summary)
-    print -r -- '  cancel <slot>                 Cancel in-flight worker for slot.'
-    return 0
-    ;;
-  :help)
-    print -r -- 'Usage: zasync cancel <slot>'
-    print -r -- ''
-    print -r -- 'Cancel in-flight worker for slot.'
-    print -r -- ''
-    print -r -- 'Arguments:'
-    print -r -- '  slot    Name of the tracked slot to cancel.'
-    return 0
-    ;;
-esac
+#function
+#
+# Usage: zasync cancel <slot>
+#
+# Cancel in-flight worker for slot.
+#
+# Arguments:
+#   slot    Name of the tracked slot to cancel.
 
 (( $# == 1 )) || {
-  .zasync.cancel :help
+  .zasync.help cancel
   return 2
 }
 

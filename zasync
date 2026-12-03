@@ -1,4 +1,8 @@
-#!/bin/zsh
+#function
+#
+# Usage: zasync <command> [args]
+#
+# Run async workers backed by sysopen and a zle -Fw fd watcher.
 
 if [[ $0 != zasync ]]; then
   print -u2 -r -- 'zasync: must be run as a function, not sourced'
@@ -22,9 +26,11 @@ typeset -gi _zasync_n=0         # monotonic counter
 typeset -ga _zasync_commands=(start cancel reply help)
 
 # Subfunctions live in Functions/ next to this file and are autoloaded by
-# absolute path, so callers don't need them on $fpath.
-local funcdir=${${(%):-%x}:A:h}/Functions
-local -a funcfiles=("$funcdir"/.zasync.*)
+# absolute path, so callers don't need them on $fpath. Stored globally (not
+# resolved at help-lookup time) in case the functions are ever manipulated,
+# which causes zsh to lose the file reference.
+typeset -g _zasync_funcdir=${${(%):-%x}:A:h}/Functions
+local -a funcfiles=("$_zasync_funcdir"/.zasync.*)
 autoload -Uz "${(@)funcfiles:#*.zwc}"
 
 zle -N .zasync.fd-callback

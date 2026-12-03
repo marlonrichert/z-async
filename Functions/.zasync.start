@@ -1,23 +1,16 @@
-case ${1-} in
-  :help-summary)
-    print -r -- '  start <slot> <worker> <cb>    Start worker and register callback.'
-    return 0
-    ;;
-  :help)
-    print -r -- 'Usage: zasync start <slot> <worker> <cb>'
-    print -r -- ''
-    print -r -- 'Start worker and register callback.'
-    print -r -- ''
-    print -r -- 'Arguments:'
-    print -r -- '  slot    Name used to track/cancel this in-flight job.'
-    print -r -- '  worker  Name of a command or function to run asynchronously (no arguments).'
-    print -r -- '  cb      ZLE widget called when worker output is ready.'
-    return 0
-    ;;
-esac
+#function
+#
+# Usage: zasync start <slot> <worker> <cb>
+#
+# Start worker and register callback.
+#
+# Arguments:
+#   slot    Name used to track/cancel this in-flight job.
+#   worker  Name of a command or function to run asynchronously (no arguments).
+#   cb      ZLE widget called when worker output is ready.
 
 (( $# == 3 )) || {
-  .zasync.start :help
+  .zasync.help start
   return 2
 }
 
