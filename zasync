@@ -9,7 +9,10 @@ if [[ $0 != zasync ]]; then
   return 1
 fi
 
-zmodload -Fa zsh/system b:sysread b:sysopen
+# Enabling `p:sysparams` creates the global `$sysparams`, which
+# `warn_create_global` would warn about.
+setopt local_options no_warn_create_global
+zmodload -Fa zsh/system b:sysread b:sysopen p:sysparams
 
 typeset -gA _zasync_fd=()       # slot → current tracked fd
 typeset -gA _zasync_seq=()      # slot → sequence number of last-started job
