@@ -6,9 +6,9 @@
 # needs a live terminal + ZLE, which zpty can't reliably drive).
 #
 # Usage: in an interactive zsh, from the repo root:
-#   source ./Tests/manual-kill-sequence.zsh
+#   source ./Tests/Manual/kill-sequence.zsh
 
-typeset -g REPO=${0:A:h:h}
+typeset -g REPO=${0:A:h:h:h}
 
 fpath=( $REPO $fpath )
 autoload -Uz zasync
