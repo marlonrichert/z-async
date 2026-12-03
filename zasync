@@ -9,8 +9,7 @@ if [[ $0 != zasync ]]; then
   return 1
 fi
 
-# sysread/sysopen don't autoload by name.
-zmodload zsh/system
+zmodload -Fa zsh/system b:sysread b:sysopen
 
 typeset -gA _zasync_fd=()       # slot → current tracked fd
 typeset -gA _zasync_seq=()      # slot → sequence number of last-started job
@@ -29,9 +28,10 @@ typeset -ga _zasync_commands=(start cancel reply help)
 # absolute path, so callers don't need them on $fpath. Stored globally (not
 # resolved at help-lookup time) in case the functions are ever manipulated,
 # which causes zsh to lose the file reference.
+setopt local_options extended_glob
 typeset -g _zasync_funcdir=${${(%):-%x}:A:h}/Functions
-local -a funcfiles=("$_zasync_funcdir"/.zasync.*)
-autoload -Uz "${(@)funcfiles:#*.zwc}"
+local -a funcfiles=( $_zasync_funcdir/.zasync.*~*.zwc )
+autoload -Uz $funcfiles[@]
 
 zle -N .zasync.fd-callback
 
