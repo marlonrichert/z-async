@@ -26,4 +26,4 @@ GitHub Actions runs `./Tests/run.zsh` on every push to `main` and on every pull 
 
 1. Bump the version in `Functions/.zasync.version` by [semantic versioning](https://semver.org): major for breaking changes, minor for new commands or options, patch for fixes.
 2. Commit the bump.
-3. The maintainer tags that commit with the bare version (e.g. `1.0.0`, without a `v`) and creates a GitHub release from the tag.
+3. The maintainer tags that commit with `v` and the version (e.g. `v1.0.0`) and creates a GitHub release from the tag.
