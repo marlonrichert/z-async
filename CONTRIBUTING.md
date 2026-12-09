@@ -21,3 +21,9 @@ Behavior that needs ZLE and a live terminal cannot run headlessly. Those cases a
 Each `Tests/*.test.zsh` file is sourced from inside `run_test_file` in `run.zsh`, which itself runs under `emulate -L zsh` and `setopt no_unset warn_create_global` — a function scope that unwinds when the file finishes, keeping its options and locals from leaking into the harness or later test files. Test files don't need to set these themselves.
 
 GitHub Actions runs `./Tests/run.zsh` on every push to `main` and on every pull request (`.github/workflows/tests.yml`); a red run blocks merging.
+
+## Releasing
+
+1. Bump the version in `Functions/.zasync.version` by [semantic versioning](https://semver.org): major for breaking changes, minor for new commands or options, patch for fixes.
+2. Commit the bump.
+3. The maintainer tags that commit with the bare version (e.g. `1.0.0`, without a `v`) and creates a GitHub release from the tag.
