@@ -33,6 +33,15 @@ Just make sure its autoloaded at least once before using it:
 autoload -Uz /absolute/path/to/zasync  # No need to add to $fpath this way.
 ```
 
+### Packaging
+
+- Install the `zasync` file and the `Functions/` dir side by side, because
+  `zasync` loads its subfunctions from `Functions/` next to itself.
+- Symlink `zasync` into Zsh's `site-functions` dir, so it's on the default
+  `$fpath`. `zasync` resolves the symlink to find `Functions/`.
+- Install only one copy per system, because all plugins in a shell share the
+  one loaded `zasync`.
+
 
 ## Usage
 
@@ -47,6 +56,7 @@ name, so at most one `zasync` implementation can ever be loaded at a time.
 | `start <slot> <worker> <cb>` | Run `<worker>` asynchronously; call ZLE widget `<cb>` when done. Worker stderr is discarded; wrap your worker function if you need it elsewhere. |
 | `cancel <slot>` | Cancel any in-flight job for `<slot>`. |
 | `reply <slot>` | Print the most recent output received for `<slot>`. Empty before the first delivery or after `cancel`. |
+| `version` | Print `zasync`'s version. See [Versioning](#versioning). |
 | `help [command]` | Show help for all commands or a single `<command>`. |
 
 
@@ -95,6 +105,26 @@ cycle until the new result lands, rather than holding the previous value.
 `zasync` stores state in associative arrays prefixed with `_zasync_`. These are
 internal and subject to change; do not rely on them directly — use `zasync
 reply` instead.
+
+
+## Versioning
+
+`zasync` follows [semantic versioning](https://semver.org): a change that
+breaks callers, such as to a command, its arguments, or how `zasync` calls the
+callback widget, bumps the major version.
+
+To check whether the loaded `zasync` is compatible, check that its version is in
+range:
+
+```zsh
+autoload -Uz is-at-least
+# Versions before 1.0.0 have no `version` command. Use 0 for them, because
+# is-at-least treats an empty version as $ZSH_VERSION.
+local v=${$(zasync version 2>/dev/null):-0}
+local vge=1.0.0  # v >= vge: has the features you use.
+local vlt=2.0.0  # v < vlt: has no breaking changes.
+is-at-least $vge $v && ! is-at-least $vlt $v
+```
 
 
 ## Author & License

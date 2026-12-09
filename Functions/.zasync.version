@@ -1,0 +1,7 @@
+#function
+#
+# Usage: zasync version
+#
+# Print zasync's version.
+
+print -r -- 1.0.0

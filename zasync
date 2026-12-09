@@ -28,7 +28,7 @@ typeset -gi _zasync_kill=0      # whether the last keyboard command was a kill
 typeset -g _zasync_kill_state=  # $CUTBUFFER+$killring as of the last check
 typeset -gi _zasync_kill_state_set=0  # whether _zasync_kill_state has a value yet
 
-typeset -ga _zasync_commands=(start cancel reply help)
+typeset -ga _zasync_commands=(start cancel reply version help)
 
 # Subfunctions live in Functions/ next to this file and are autoloaded by
 # absolute path, so callers don't need them on $fpath. Stored globally (not
